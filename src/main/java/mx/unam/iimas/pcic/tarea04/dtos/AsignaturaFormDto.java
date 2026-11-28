@@ -14,15 +14,15 @@ public class AsignaturaFormDto {
 
     private Integer catalogoAsignaturaId;
 
-    @NotBlank
+    @NotBlank(message = "{form.required}")
     private String asignatura;
 
-    @Min(1)
+    @Min(value = 1, message = "{assignment.semester.invalid}")
     private Integer semestre;
 
     private String profesor;
 
-    @Min(0)
+    @Min(value = 0, message = "{assignment.credits.invalid}")
     private Integer creditos;
 
     private String salon;

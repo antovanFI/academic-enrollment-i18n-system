@@ -1,5 +1,6 @@
 package mx.unam.iimas.pcic.tarea04.mappers;
 
+import mx.unam.iimas.pcic.tarea04.dtos.AsignaturaResponseDto;
 import mx.unam.iimas.pcic.tarea04.dtos.StudentEnrollmentFormDto;
 import mx.unam.iimas.pcic.tarea04.dtos.StudentResponseDto;
 import mx.unam.iimas.pcic.tarea04.models.Country;
@@ -35,7 +36,7 @@ public class StudentMapper {
                 : entity.getSubjects().stream()
                         .map(Subject::getName)
                         .collect(Collectors.toList());
-        List<mx.unam.iimas.pcic.tarea04.dtos.AsignaturaResponseDto> asignaturas =
+        List<AsignaturaResponseDto> asignaturas =
                 entity.getAsignaturas() == null
                         ? Collections.emptyList()
                         : entity.getAsignaturas().stream()
@@ -76,13 +77,6 @@ public class StudentMapper {
                         return subject;
                     })
                     .collect(Collectors.toCollection(java.util.LinkedHashSet::new)));
-        }
-        if (dto.getAsignaturas() != null) {
-            dto.getAsignaturas().stream()
-                    .filter(form -> form != null && form.getAsignatura() != null
-                            && !form.getAsignatura().isBlank())
-                    .map(asignaturaMapper::toEntity)
-                    .forEach(entity::addAsignatura);
         }
         return entity;
     }

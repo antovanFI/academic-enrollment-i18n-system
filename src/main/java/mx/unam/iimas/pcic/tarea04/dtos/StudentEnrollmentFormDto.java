@@ -17,25 +17,25 @@ import java.util.List;
  */
 public class StudentEnrollmentFormDto {
 
-    @NotBlank
+    @NotBlank(message = "{form.required}")
     private String firstName;
 
-    @NotBlank
+    @NotBlank(message = "{form.required}")
     private String lastName;
 
-    @NotBlank
+    @NotBlank(message = "{form.required}")
     private String sex;
 
     private LocalDate dob;
 
-    @NotBlank
-    @Email
+    @NotBlank(message = "{form.required}")
+    @Email(message = "{form.email.invalid}")
     private String email;
 
-    @NotBlank
+    @NotBlank(message = "{form.required}")
     private String section;
 
-    @NotNull
+    @NotNull(message = "{form.country.required}")
     private Integer countryId;
 
     private Boolean firstAttempt;
