@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spring Boot Best Practices"
+  short_description: "Genera proyectos Spring Boot con Java 25 y capas claras"
+  default_prompt: "Usa $spring-boot-best-practices para crear o actualizar este proyecto Spring Boot."
