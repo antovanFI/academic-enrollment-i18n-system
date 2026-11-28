@@ -1,5 +1,26 @@
-# Compiled class file
+# @Autor        Angel Brito Segura
+# @Fecha        27/11/2026
+# @Descripción  Reglas de exclusión de Git para credenciales, binarios compilados y archivos locales de IDEs
+
+# Credenciales y configuracion local
+*Coneccion.properties
+application-local.properties
+.env
+
+# Compilados y binarios
+out/
+target/
 *.class
+*.jar
+*.war
+
+# IDEs (IntelliJ / Eclipse / VS Code)
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.vscode/
 
 # Log file
 *.log
@@ -11,8 +32,6 @@
 .mtj.tmp/
 
 # Package Files #
-*.jar
-*.war
 *.nar
 *.ear
 *.zip
