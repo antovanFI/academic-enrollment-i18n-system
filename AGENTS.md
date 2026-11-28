@@ -2,7 +2,7 @@
 
 ## Available skills
 
-- `spring-boot-best-practices`: `.agents/skills/spring-boot-best-practices/SKILL.md` — convenciones para crear o mantener aplicaciones Spring Boot con Java 25, arquitectura en capas y Thymeleaf.
+- `spring-boot-best-practices`: `.agents/skills/spring-boot-best-practices/SKILL.md` — convenciones para crear o mantener aplicaciones Spring Boot con Java 17, arquitectura en capas y Thymeleaf.
 
 ## Skill trigger rules
 

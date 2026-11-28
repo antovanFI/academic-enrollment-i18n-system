@@ -1,6 +1,6 @@
 ---
 name: spring-boot-best-practices
-description: Genera y mantiene aplicaciones web y APIs en Spring Boot con arquitectura en capas (controllers, services, repositories, models, mappers y dtos), Thymeleaf y buenas prácticas de Java 25.
+description: Genera y mantiene aplicaciones web y APIs en Spring Boot con arquitectura en capas (controllers, services, repositories, models, mappers y dtos), Thymeleaf y buenas prácticas de Java 17.
 ---
 
 # Spring Boot Best Practices
@@ -9,10 +9,10 @@ Aplica estas convenciones al crear o modificar el proyecto Spring Boot y sus com
 
 ## Plataforma y estructura
 
-- Usa Java 25.
-- Usa Spring Boot 4.0.3 o la versión estable superior disponible en Spring Initializr (`https://start.spring.io`). Si la versión seleccionada cambia, registra la versión en el `pom.xml`.
+- Usa Java 17.
+- Usa Spring Boot 3.4.5 o una versión estable posterior de las líneas 3.4.x / 3.5.x compatible con Java 17. Registra la versión seleccionada en el `pom.xml`.
 - Genera un proyecto Maven con `pom.xml`, empaquetado `jar`, compatible con IntelliJ IDEA y Eclipse mediante “Existing Maven Projects”. Incluye Maven Wrapper: `.mvn/`, `mvnw` y `mvnw.cmd`.
-- Usa `com.andres.course.codex.springboot` como `groupId`; usa `tarea04` como `artifactId` y `com.andres.course.codex.springboot.tarea04.app` como paquete base.
+- Usa `mx.unam.iimas.pcic` como `groupId`; usa `tarea04` como `artifactId` y `mx.unam.iimas.pcic.tarea04` como paquete base.
 - Configura la aplicación en `application.properties`, no YAML.
 - Incluye y revisa las dependencias necesarias: `spring-boot-starter-web`, `spring-boot-starter-thymeleaf`, `spring-boot-starter-validation`, `spring-boot-starter-data-jpa`, `mysql-connector-j`, `spring-boot-devtools` y `spring-boot-starter-actuator`.
 
