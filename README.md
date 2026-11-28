@@ -31,8 +31,6 @@ src/main/java/mx/unam/iimas/pcic/tarea04/
 src/main/resources/
 ├── i18n/             # Mensajes es, en y pt_BR
 └── templates/        # Vistas Thymeleaf, layouts y fragmentos
-
-legacy-tarea03/       # Respaldo histórico del proyecto Spring MVC anterior
 ```
 
 ## Rutas y Endpoints Principales
