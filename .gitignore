@@ -10,6 +10,7 @@ application-local.properties
 # Compilados y binarios
 out/
 target/
+*lib/
 *.class
 *.jar
 *.war
