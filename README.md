@@ -1,6 +1,4 @@
 # Portal de Inscripción Académica
-
-## Descripción General
 Este proyecto consiste en un sistema web de inscripción estudiantil implementado con Spring Boot y Thymeleaf. El desarrollo sigue un flujo de **ingeniería de software asistida por agentes** utilizando **OpenAI Codex CLI**, gobernado mediante reglas arquitectónicas personalizadas (`AGENTS.md` y el skill `spring-boot-best-practices`).
 
 El sistema contempla 4 pilares funcionales principales:
