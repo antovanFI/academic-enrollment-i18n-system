@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base :: layout(~{::section})}">
+<section class="content-card">
+    <div class="success-banner">
+        <h1 th:text="#{confirmation.title}">Registro exitoso</h1>
+        <p th:text="#{confirmation.success}">La inscripción se registró correctamente.</p>
+    </div>
+
+    <h2 th:text="#{confirmation.student}">Datos del estudiante</h2>
+    <dl class="summary-grid">
+        <div class="summary-item"><dt th:text="#{confirmation.id}">ID</dt><dd th:text="${student.id}">1</dd></div>
+        <div class="summary-item"><dt th:text="#{confirmation.name}">Nombre completo</dt><dd th:text="${student.firstName + ' ' + student.lastName}">Nombre Apellidos</dd></div>
+        <div class="summary-item"><dt th:text="#{form.sex}">Sexo</dt><dd th:text="${student.sex == 'male' ? #messages.msg('form.male') : #messages.msg('form.female')}">Sexo</dd></div>
+        <div class="summary-item"><dt th:text="#{form.dob}">Fecha de nacimiento</dt><dd th:text="${student.dob}">2000-01-01</dd></div>
+        <div class="summary-item"><dt th:text="#{form.email}">Correo electrónico</dt><dd th:text="${student.email}">correo@example.com</dd></div>
+        <div class="summary-item"><dt th:text="#{form.section}">Programa</dt><dd th:text="${#messages.msg('form.' + student.section)}">Programa</dd></div>
+        <div class="summary-item"><dt th:text="#{confirmation.country}">País</dt><dd th:text="${student.countryName}">País</dd></div>
+        <div class="summary-item"><dt th:text="#{confirmation.firstAttempt}">Primer intento</dt>
+            <dd th:text="${student.firstAttempt ? #messages.msg('common.yes') : #messages.msg('common.no')}">Sí</dd></div>
+        <div class="summary-item"><dt th:text="#{confirmation.subjects}">Materias seleccionadas</dt>
+            <dd><span th:if="${#lists.isEmpty(student.subjects)}" th:text="#{common.none}">Ninguna</span>
+                <span th:each="subject, stat : ${student.subjects}"><span th:text="${subject}">Materia</span><span th:if="${!stat.last}">, </span></span></dd></div>
+    </dl>
+
+    <h2 th:text="#{confirmation.assignments}">Asignaturas inscritas</h2>
+    <div class="table-wrap">
+        <table class="assignment-table">
+            <thead><tr>
+                <th scope="col" th:text="#{assignment.subject}">Asignatura</th>
+                <th scope="col" th:text="#{assignment.semester}">Semestre</th>
+                <th scope="col" th:text="#{assignment.professor}">Profesor</th>
+                <th scope="col" th:text="#{assignment.credits}">Créditos</th>
+                <th scope="col" th:text="#{assignment.classroom}">Salón</th>
+                <th scope="col" th:text="#{confirmation.fileName}">Archivo</th>
+                <th scope="col" th:text="#{assignment.download}">Bajar</th>
+                <th scope="col" th:text="#{assignment.upload}">Subir</th>
+            </tr></thead>
+            <tbody>
+                <tr th:each="assignment : ${student.asignaturas}">
+                    <td th:text="${assignment.asignatura}">Asignatura</td>
+                    <td th:text="${assignment.semestre}">1</td>
+                    <td th:text="${assignment.profesor}">Profesor</td>
+                    <td th:text="${assignment.creditos}">10</td>
+                    <td th:text="${assignment.salon}">A-101</td>
+                    <td>
+                        <span th:if="${assignment.tieneArchivo}" th:text="${assignment.archivoNombre}">archivo.pdf</span>
+                        <span th:unless="${assignment.tieneArchivo}" th:text="#{assignment.file.none}">Sin archivo adjunto</span>
+                    </td>
+                    <td>
+                        <a class="button-icon" th:if="${assignment.tieneArchivo}"
+                           th:href="@{/asignaturas/{id}/download(id=${assignment.id})}"
+                           th:attr="aria-label=#{assignment.download},title=#{assignment.download}">↓</a>
+                        <span th:unless="${assignment.tieneArchivo}" th:text="#{common.notAvailable}">—</span>
+                    </td>
+                    <td>
+                        <form class="confirmation-upload" th:action="@{/asignaturas/{id}/upload(id=${assignment.id})}" method="post" enctype="multipart/form-data">
+                            <label th:for="|file-${assignment.id}|" th:text="#{assignment.file.choose}">Seleccionar archivo</label>
+                            <input type="file" name="file" th:id="|file-${assignment.id}|" required>
+                            <button class="button-icon" type="submit" th:attr="aria-label=#{assignment.upload},title=#{assignment.upload}">↑</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(student.asignaturas)}"><td colspan="8" th:text="#{common.none}">Ninguna</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="form-actions"><a class="button button-primary" th:href="@{/}" th:text="#{confirmation.return}">Regresar</a></div>
+</section>
+</html>

@@ -1,0 +1,14 @@
+<header class="site-header" th:fragment="siteHeader" xmlns:th="http://www.thymeleaf.org">
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}" th:text="#{app.header}">Sistema de Inscripción Académica</a>
+        <nav class="language-picker" th:attr="aria-label=#{language.label}">
+            <span th:text="#{language.label}">Idioma</span>
+            <a th:href="@{${currentPath}(lang='es')}"
+               th:attr="aria-current=${#locale.language == 'es' ? 'page' : null}" th:text="#{language.es}">Español</a>
+            <a th:href="@{${currentPath}(lang='en')}"
+               th:attr="aria-current=${#locale.language == 'en' ? 'page' : null}" th:text="#{language.en}">English</a>
+            <a th:href="@{${currentPath}(lang='pt_BR')}"
+               th:attr="aria-current=${#locale.language == 'pt' ? 'page' : null}" th:text="#{language.pt_BR}">Português (BR)</a>
+        </nav>
+    </div>
+</header>

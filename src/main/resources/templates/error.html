@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base :: layout(~{::section})}">
+<section class="content-card">
+    <div class="error-banner" role="alert" th:text="${errorMessage}">No fue posible completar la solicitud.</div>
+    <div class="form-actions"><a class="button button-primary" th:href="@{/}" th:text="#{confirmation.return}">Regresar</a></div>
+</section>
+</html>

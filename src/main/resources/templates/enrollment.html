@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layouts/base :: layout(~{::section})}">
+<section class="form-card">
+    <h1 th:text="#{form.title}">Formulario de inscripción</h1>
+
+    <form th:action="@{/register}" th:object="${studentForm}" method="post" enctype="multipart/form-data">
+        <ul class="validation-summary" th:if="${#fields.hasErrors('*')}" aria-live="polite">
+            <li th:each="error : ${#fields.errors('*')}" th:text="${error}">Mensaje de validación</li>
+        </ul>
+
+        <div class="field-grid">
+            <label for="firstName" th:text="#{form.firstName}">Nombre</label>
+            <input id="firstName" type="text" th:field="*{firstName}" autocomplete="given-name">
+
+            <label for="lastName" th:text="#{form.lastName}">Apellidos</label>
+            <input id="lastName" type="text" th:field="*{lastName}" autocomplete="family-name">
+
+            <span class="field-label" th:text="#{form.sex}">Sexo</span>
+            <div class="inline-options">
+                <label><input type="radio" th:field="*{sex}" value="male"><span th:text="#{form.male}">Masculino</span></label>
+                <label><input type="radio" th:field="*{sex}" value="female"><span th:text="#{form.female}">Femenino</span></label>
+            </div>
+
+            <label for="dob" th:text="#{form.dob}">Fecha de nacimiento</label>
+            <input id="dob" type="date" th:field="*{dob}">
+
+            <label for="email" th:text="#{form.email}">Correo electrónico</label>
+            <input id="email" type="email" th:field="*{email}" autocomplete="email">
+
+            <span class="field-label" th:text="#{form.section}">Programa</span>
+            <div class="inline-options">
+                <label><input type="radio" th:field="*{section}" value="graduate"><span th:text="#{form.graduate}">Licenciatura</span></label>
+                <label><input type="radio" th:field="*{section}" value="postGraduate"><span th:text="#{form.postGraduate}">Posgrado</span></label>
+                <label><input type="radio" th:field="*{section}" value="research"><span th:text="#{form.research}">Investigación</span></label>
+            </div>
+
+            <label for="countryId" th:text="#{form.country}">País</label>
+            <select id="countryId" th:field="*{countryId}">
+                <option value="" th:text="#{form.selectCountry}">Selecciona un país</option>
+                <option th:each="country : ${countries}" th:value="${country.id}" th:text="${country.name}">País</option>
+            </select>
+
+            <label for="firstAttempt" th:text="#{form.firstAttempt}">¿Primer intento?</label>
+            <div><input id="firstAttempt" type="checkbox" th:field="*{firstAttempt}"></div>
+
+            <label for="subjectIds" th:text="#{form.subjects}">Materias</label>
+            <select id="subjectIds" th:field="*{subjectIds}" multiple="multiple" size="4">
+                <option th:each="subject : ${subjects}" th:value="${subject.id}" th:text="${subject.name}">Materia</option>
+            </select>
+        </div>
+
+        <h2 th:text="#{assignment.title}">Asignaturas inscritas</h2>
+        <p id="emptyFileMessage" class="visually-hidden" th:text="#{assignment.file.none}">Sin archivo adjunto</p>
+        <div class="toolbar">
+            <span class="field-label" th:text="#{assignment.title}">Asignaturas inscritas</span>
+            <button class="button-secondary add-row" type="button" th:text="#{assignment.addRow}">Agregar fila</button>
+        </div>
+        <div class="table-wrap">
+            <table class="assignment-table">
+                <thead><tr>
+                    <th scope="col" th:text="#{assignment.subject}">Asignatura</th>
+                    <th scope="col" th:text="#{assignment.semester}">Semestre</th>
+                    <th scope="col" th:text="#{assignment.professor}">Profesor</th>
+                    <th scope="col" th:text="#{assignment.credits}">Créditos</th>
+                    <th scope="col" th:text="#{assignment.classroom}">Salón</th>
+                    <th scope="col" th:text="#{assignment.upload}">Subir</th>
+                    <th scope="col" th:text="#{assignment.download}">Bajar</th>
+                    <th scope="col" th:text="#{assignment.removeRow}">Eliminar fila</th>
+                </tr></thead>
+                <tbody id="assignmentRows">
+                    <tr th:each="assignment, stat : ${studentForm.asignaturas}" class="assignment-row">
+                        <td><input type="text" th:field="*{asignaturas[__${stat.index}__].asignatura}" th:attr="aria-label=#{assignment.subject}"></td>
+                        <td><input type="number" min="1" th:field="*{asignaturas[__${stat.index}__].semestre}" th:attr="aria-label=#{assignment.semester}"></td>
+                        <td><input type="text" th:field="*{asignaturas[__${stat.index}__].profesor}" th:attr="aria-label=#{assignment.professor}"></td>
+                        <td><input type="number" min="0" th:field="*{asignaturas[__${stat.index}__].creditos}" th:attr="aria-label=#{assignment.credits}"></td>
+                        <td><input type="text" th:field="*{asignaturas[__${stat.index}__].salon}" th:attr="aria-label=#{assignment.classroom}"></td>
+                        <td>
+                            <input class="visually-hidden assignment-file" type="file" accept="*/*" th:field="*{asignaturas[__${stat.index}__].archivo}">
+                            <button class="button-icon upload-trigger" type="button" th:attr="aria-label=#{assignment.upload},title=#{assignment.upload}">↑</button>
+                            <span class="file-name" th:text="#{assignment.file.none}">Sin archivo adjunto</span>
+                        </td>
+                        <td><button class="button-icon local-download" type="button" th:attr="aria-label=#{assignment.download},title=#{assignment.download}">↓</button></td>
+                        <td><button class="button-danger remove-row" type="button" th:text="#{assignment.removeRow}">Eliminar fila</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="toolbar">
+            <span></span>
+            <button class="button-secondary add-row" type="button" th:text="#{assignment.addRow}">Agregar fila</button>
+        </div>
+        <div class="form-actions"><button class="button-primary" type="submit" th:text="#{form.register}">Registrar</button></div>
+    </form>
+
+    <template id="assignmentRowTemplate">
+        <tr class="assignment-row">
+            <td><input type="text" name="asignaturas[__INDEX__].asignatura" id="asignaturas__INDEX__asignatura"></td>
+            <td><input type="number" min="1" name="asignaturas[__INDEX__].semestre" id="asignaturas__INDEX__semestre"></td>
+            <td><input type="text" name="asignaturas[__INDEX__].profesor" id="asignaturas__INDEX__profesor"></td>
+            <td><input type="number" min="0" name="asignaturas[__INDEX__].creditos" id="asignaturas__INDEX__creditos"></td>
+            <td><input type="text" name="asignaturas[__INDEX__].salon" id="asignaturas__INDEX__salon"></td>
+            <td>
+                <input class="visually-hidden assignment-file" type="file" name="asignaturas[__INDEX__].archivo" id="asignaturas__INDEX__archivo">
+                <button class="button-icon upload-trigger" type="button" th:attr="aria-label=#{assignment.upload},title=#{assignment.upload}">↑</button>
+                <span class="file-name" th:text="#{assignment.file.none}">Sin archivo adjunto</span>
+            </td>
+            <td><button class="button-icon local-download" type="button" th:attr="aria-label=#{assignment.download},title=#{assignment.download}">↓</button></td>
+            <td><button class="button-danger remove-row" type="button" th:text="#{assignment.removeRow}">Eliminar fila</button></td>
+        </tr>
+    </template>
+
+    <script>
+        (() => {
+            const rows = document.getElementById('assignmentRows');
+            const template = document.getElementById('assignmentRowTemplate');
+            const emptyFileMessage = document.getElementById('emptyFileMessage').textContent;
+
+            const reindexRows = () => {
+                rows.querySelectorAll('.assignment-row').forEach((row, index) => {
+                    row.querySelectorAll('[name]').forEach((field) => {
+                        field.name = field.name.replace(/asignaturas\[\d+\]/, `asignaturas[${index}]`);
+                    });
+                    row.querySelectorAll('[id]').forEach((field) => {
+                        field.id = field.id.replace(/asignaturas\d+/, `asignaturas${index}`);
+                    });
+                });
+            };
+
+            document.querySelectorAll('.add-row').forEach((button) => button.addEventListener('click', () => {
+                const index = rows.querySelectorAll('.assignment-row').length;
+                const row = template.content.cloneNode(true);
+                row.querySelectorAll('[name], [id]').forEach((field) => {
+                    if (field.name) field.name = field.name.replaceAll('__INDEX__', index);
+                    if (field.id) field.id = field.id.replaceAll('__INDEX__', index);
+                });
+                rows.appendChild(row);
+                reindexRows();
+            }));
+
+            rows.addEventListener('click', (event) => {
+                const row = event.target.closest('.assignment-row');
+                if (!row) return;
+                if (event.target.closest('.upload-trigger')) {
+                    row.querySelector('.assignment-file').click();
+                } else if (event.target.closest('.remove-row')) {
+                    row.remove();
+                    reindexRows();
+                } else if (event.target.closest('.local-download')) {
+                    const input = row.querySelector('.assignment-file');
+                    if (!input.files || input.files.length === 0) {
+                        window.alert(emptyFileMessage);
+                        return;
+                    }
+                    const file = input.files[0];
+                    const url = URL.createObjectURL(file);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = file.name;
+                    link.click();
+                    URL.revokeObjectURL(url);
+                }
+            });
+
+            rows.addEventListener('change', (event) => {
+                if (!event.target.matches('.assignment-file')) return;
+                const label = event.target.closest('.assignment-row').querySelector('.file-name');
+                label.textContent = event.target.files.length ? event.target.files[0].name : emptyFileMessage;
+            });
+        })();
+    </script>
+</section>
+</html>

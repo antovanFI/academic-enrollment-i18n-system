@@ -62,4 +62,15 @@ public class AsignaturaFileServiceImpl implements AsignaturaFileService {
             throw new IllegalArgumentException("No se pudo leer el archivo adjunto.", exception);
         }
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Integer findStudentIdByAsignaturaId(Integer asignaturaId) {
+        Asignatura asignatura = asignaturaRepository.findById(asignaturaId)
+                .orElseThrow(() -> new EntityNotFoundException("No se encontró la asignatura solicitada."));
+        if (asignatura.getStudent() == null) {
+            throw new EntityNotFoundException("La asignatura no está asociada a un estudiante.");
+        }
+        return asignatura.getStudent().getId();
+    }
 }

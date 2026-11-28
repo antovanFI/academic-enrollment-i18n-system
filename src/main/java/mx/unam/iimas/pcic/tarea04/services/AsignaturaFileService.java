@@ -14,4 +14,6 @@ public interface AsignaturaFileService {
     AsignaturaFileDownloadDto getFileForDownload(Integer asignaturaId);
 
     void uploadFileToAsignatura(Integer asignaturaId, MultipartFile file);
+
+    Integer findStudentIdByAsignaturaId(Integer asignaturaId);
 }
